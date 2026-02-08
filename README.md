@@ -48,11 +48,13 @@ npm run dev
 
 ---
 
-## 🔑 Login Credentials
+## 🔑 Login Credentials  for admin panel
 
-**Email:** `admin@example.com`
-**Password:** `Admin@123`
-
+**Email:** `superadmin@company.com`
+**Password:** `admin123`
+##user credentilas in the same field
+**Email:** `karthik@gmail.com`
+**Password:** `user123`
 Or register a new user at: http://localhost:3000/signup
 
 ---
