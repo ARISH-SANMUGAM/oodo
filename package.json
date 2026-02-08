@@ -1,0 +1,19 @@
+{
+  "name": "odo-hackathon",
+  "version": "1.0.0",
+  "description": "A comprehensive subscription-based ERP system with recurring billing, invoicing, and customer management.",
+  "main": "server/server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "cd server && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

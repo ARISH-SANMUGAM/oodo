@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - FavLearn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo-container" onclick="window.location.href='index.html'">
+                    <div class="logo-text">
+                        <img src="assets/FavLearn New Logo.png" alt="FavLearn Logo" class="logo-img">
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="courses.html" class="nav-link">Courses</a>
+                    <a href="my-courses.html" class="nav-link">My Courses</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon-btn" id="cartBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="nav-icon-btn" id="profileBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="btn-sign-in" id="signOutBtn">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Page -->
+    <main class="checkout-page">
+        <div class="checkout-container">
+            <!-- Page Header -->
+            <div class="checkout-header">
+                <h1 class="checkout-title">Complete Your Order</h1>
+                <p class="checkout-subtitle">Secure checkout powered by Razorpay</p>
+            </div>
+
+            <!-- Checkout Content -->
+            <div class="checkout-content">
+                <!-- Left: Billing & Payment -->
+                <div class="checkout-left">
+                    <!-- Billing Information -->
+                    <div class="checkout-section">
+                        <h2 class="section-title">Billing Information</h2>
+                        <form class="billing-form" id="billingForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Company Name (Optional)</label>
+                                    <input type="text" id="companyName" placeholder="Enter company name (if any)">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Email Address *</label>
+                                    <input type="email" id="email" placeholder="your@email.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number *</label>
+                                    <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>House No. / Street / Area *</label>
+                                <textarea id="address" rows="2"
+                                    placeholder="Flat, House no., Building, Company, Apartment" required></textarea>
+                            </div>
+                            <div class="form-row-3">
+                                <div class="form-group">
+                                    <label>City *</label>
+                                    <input type="text" id="city" placeholder="City" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>State *</label>
+                                    <select id="state" required>
+                                        <option value="">Select State</option>
+                                        <option value="Tamil Nadu">Tamil Nadu</option>
+                                        <option value="Karnataka">Karnataka</option>
+                                        <option value="Maharashtra">Maharashtra</option>
+                                        <option value="Delhi">Delhi</option>
+                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>PIN Code *</label>
+                                    <input type="text" id="pincode" placeholder="600001" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Country *</label>
+                                    <select id="country" required>
+                                        <option value="India">India</option>
+                                        <option value="United States">United States</option>
+                                        <option value="United Kingdom">United Kingdom</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>GSTIN (Optional)</label>
+                                    <input type="text" id="gstin" placeholder="33AABCU9603R1ZM">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="checkout-section">
+                        <h2 class="section-title">Payment Method</h2>
+                        <div class="payment-methods">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="card" checked>
+                                <div class="payment-card-option">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                                    </svg>
+                                    <span>Credit/Debit Card</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="upi">
+                                <div class="payment-card-option">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                                    </svg>
+                                    <span>UPI</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="netbanking">
+                                <div class="payment-card-option">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                    </svg>
+                                    <span>Net Banking</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="wallet">
+                                <div class="payment-card-option">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path
+                                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                        </path>
+                                    </svg>
+                                    <span>Wallets (Paytm, PhonePe)</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Order Summary -->
+                <div class="checkout-right">
+                    <div class="order-summary">
+                        <h2 class="summary-title">Order Summary</h2>
+
+                        <!-- Course Item -->
+                        <div class="summary-course" id="summaryCourse">
+                            <div class="summary-course-image">
+                                <div class="course-badge-mini">Course</div>
+                            </div>
+                            <div class="summary-course-info">
+                                <h3 id="courseName">Complete Web Development Bootcamp</h3>
+                                <p id="courseCategory">Web Development</p>
+                            </div>
+                        </div>
+
+                        <!-- Price Breakdown -->
+                        <div class="price-breakdown">
+                            <div class="price-row">
+                                <span>Course Price</span>
+                                <span id="coursePrice">₹3,999</span>
+                            </div>
+                            <div class="price-row discount">
+                                <span>Discount (75% OFF)</span>
+                                <span id="discountAmount">-₹2,999</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Subtotal</span>
+                                <span id="subtotal">₹1,000</span>
+                            </div>
+                            <div class="price-row">
+                                <span>GST (18%)</span>
+                                <span id="gstAmount">₹180</span>
+                            </div>
+                            <div class="price-divider"></div>
+                            <div class="price-row total">
+                                <span>Total Amount</span>
+                                <span id="totalAmount">₹1,180</span>
+                            </div>
+                        </div>
+
+                        <!-- Coupon Code -->
+                        <div class="coupon-section">
+                            <input type="text" id="couponCode" placeholder="Enter coupon code">
+                            <button class="btn-apply-coupon" id="applyCouponBtn">Apply</button>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="checkout-features">
+                            <div class="feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>30-day money-back guarantee</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>2 modules free trial</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Lifetime access</span>
+                            </div>
+                        </div>
+
+                        <!-- Checkout Button -->
+                        <button class="btn-checkout-now" id="checkoutBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                <line x1="1" y1="10" x2="23" y2="10"></line>
+                            </svg>
+                            Pay ₹1,180
+                        </button>
+
+                        <p class="secure-note">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            Secure payment powered by Razorpay
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Get course data from URL or localStorage
+        const urlParams = new URLSearchParams(window.location.search);
+        const courseId = urlParams.get('courseId');
+
+        // Course pricing data (in Rupees)
+        const coursePricing = {
+            '1': { name: 'Complete Web Development Bootcamp', category: 'Web Development', price: 3999, discount: 2999 },
+            '2': { name: 'UI/UX Design Masterclass', category: 'Design', price: 2999, discount: 2249 },
+            '3': { name: 'Digital Marketing Pro', category: 'Marketing', price: 2499, discount: 1874 },
+            '4': { name: 'Python Data Science', category: 'Data Science', price: 4499, discount: 3374 },
+            '5': { name: 'React & Next.js Complete Guide', category: 'Web Development', price: 3499, discount: 2624 },
+            '6': { name: 'iOS Development with Swift', category: 'Mobile Development', price: 3999, discount: 2999 },
+            '7': { name: 'Project Management PMP', category: 'Business', price: 4999, discount: 3749 },
+            '8': { name: 'Social Media Marketing', category: 'Marketing', price: 1999, discount: 1499 },
+            '9': { name: 'SQL & Database Design', category: 'Database', price: 2999, discount: 2249 }
+        };
+
+        // Load course data
+        function loadCourseData() {
+            if (courseId && coursePricing[courseId]) {
+                const course = coursePricing[courseId];
+                document.getElementById('courseName').textContent = course.name;
+                document.getElementById('courseCategory').textContent = course.category;
+
+                const subtotal = course.price - course.discount;
+                const gst = Math.round(subtotal * 0.18);
+                const total = subtotal + gst;
+
+                document.getElementById('coursePrice').textContent = `₹${course.price.toLocaleString('en-IN')}`;
+                document.getElementById('discountAmount').textContent = `-₹${course.discount.toLocaleString('en-IN')}`;
+                document.getElementById('subtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+                document.getElementById('gstAmount').textContent = `₹${gst.toLocaleString('en-IN')}`;
+                document.getElementById('totalAmount').textContent = `₹${total.toLocaleString('en-IN')}`;
+                document.getElementById('checkoutBtn').innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                    </svg>
+                    Pay ₹${total.toLocaleString('en-IN')}
+                `;
+            }
+        }
+
+        // Apply coupon
+        document.getElementById('applyCouponBtn').addEventListener('click', () => {
+            const code = document.getElementById('couponCode').value.toUpperCase();
+            if (code === 'FIRST10') {
+                showNotification('Coupon applied! 10% extra discount', 'success');
+            } else if (code === 'SAVE20') {
+                showNotification('Coupon applied! 20% extra discount', 'success');
+            } else {
+                showNotification('Invalid coupon code', 'error');
+            }
+        });
+
+        // Checkout button
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            const form = document.getElementById('billingForm');
+            if (form.checkValidity()) {
+                // Save order data
+                const orderData = {
+                    courseId: courseId,
+                    courseName: document.getElementById('courseName').textContent,
+                    courseCategory: document.getElementById('courseCategory').textContent,
+                    coursePrice: document.getElementById('coursePrice').textContent,
+                    discountAmount: document.getElementById('discountAmount').textContent,
+                    subtotal: document.getElementById('subtotal').textContent,
+                    gstAmount: document.getElementById('gstAmount').textContent,
+                    total: document.getElementById('totalAmount').textContent,
+                    paymentMethod: document.querySelector('input[name="payment"]:checked').value.toUpperCase(),
+                    billingInfo: {
+                        name: document.getElementById('fullName').value,
+                        company: document.getElementById('companyName').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        address: document.getElementById('address').value,
+                        city: document.getElementById('city').value,
+                        state: document.getElementById('state').value,
+                        pincode: document.getElementById('pincode').value,
+                        country: document.getElementById('country').value,
+                        gstin: document.getElementById('gstin').value
+                    },
+                    orderDate: new Date().toISOString(),
+                    orderId: 'ORD' + Date.now()
+                };
+
+                localStorage.setItem('current_order', JSON.stringify(orderData));
+
+                // Redirect to invoice
+                showNotification('Processing payment...', 'success');
+                setTimeout(() => {
+                    window.location.href = `invoice.html?orderId=${orderData.orderId}`;
+                }, 1500);
+            } else {
+                form.reportValidity();
+                showNotification('Please fill all required fields', 'error');
+            }
+        });
+
+        // Navigation
+        document.getElementById('cartBtn').addEventListener('click', () => {
+            window.location.href = 'cart.html';
+        });
+
+        document.getElementById('profileBtn').addEventListener('click', () => {
+            window.location.href = 'profile.html';
+        });
+
+        document.getElementById('signOutBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to sign out?')) {
+                showNotification('Signed out successfully!', 'success');
+            }
+        });
+
+        // Cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('favlearn_cart')) || [];
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const existingNotif = document.querySelector('.notification');
+            if (existingNotif) existingNotif.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed; top: 20px; right: 20px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' :
+                    type === 'error' ? 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' :
+                        'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'};
+                color: white; padding: 1rem 1.5rem; border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                z-index: 10000; font-weight: 500;
+                animation: slideIn 0.3s ease; max-width: 300px;
+            `;
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(400px); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            document.body.appendChild(notification);
+
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Initialize
+        loadCourseData();
+        updateCartCount();
+    </script>
+</body>
+
+</html>

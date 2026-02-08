@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - FavLearn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo-container" onclick="window.location.href='index.html'">
+                    <div class="logo-text">
+                        <img src="assets/FavLearn New Logo.png" alt="FavLearn Logo" class="logo-img">
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="courses.html" class="nav-link">Courses</a>
+                    <a href="#" class="nav-link">My Courses</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon-btn" id="cartBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="nav-icon-btn active" id="profileBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="btn-sign-in" id="signOutBtn">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Page -->
+    <main class="profile-page">
+        <div class="profile-container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar-section">
+                    <div class="profile-avatar" id="profileAvatar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <button class="btn-change-avatar" id="changeAvatarBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z">
+                            </path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                        Change Photo
+                    </button>
+                </div>
+                <div class="profile-info">
+                    <h1 class="profile-name" id="displayName">John Doe</h1>
+                    <p class="profile-email" id="displayEmail">john.doe@example.com</p>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Courses Enrolled</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">156h</span>
+                            <span class="stat-label">Learning Time</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tabs -->
+            <div class="profile-tabs">
+                <button class="profile-tab active" data-tab="personal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Personal Info
+                </button>
+                <button class="profile-tab" data-tab="account">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m0 6l4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m0-6l4.2-4.2">
+                        </path>
+                    </svg>
+                    Account Settings
+                </button>
+                <button class="profile-tab" data-tab="notifications">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    Notifications
+                </button>
+                <button class="profile-tab" data-tab="billing">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                    </svg>
+                    Billing
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="profile-content">
+                <!-- Personal Info Tab -->
+                <div class="tab-panel active" id="personal-tab">
+                    <div class="panel-header">
+                        <h2>Personal Information</h2>
+                        <p>Update your personal details and information</p>
+                    </div>
+                    <form class="profile-form" id="personalInfoForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" placeholder="Enter your first name" value="John">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" placeholder="Enter your last name" value="Doe">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="Enter your email"
+                                    value="john.doe@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="+1 (555) 000-0000" value="">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="bio">Bio</label>
+                            <textarea id="bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="country">Country</label>
+                                <select id="country">
+                                    <option value="">Select your country</option>
+                                    <option value="us">United States</option>
+                                    <option value="uk">United Kingdom</option>
+                                    <option value="ca">Canada</option>
+                                    <option value="au">Australia</option>
+                                    <option value="in">India</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="timezone">Timezone</label>
+                                <select id="timezone">
+                                    <option value="">Select your timezone</option>
+                                    <option value="pst">PST (UTC-8)</option>
+                                    <option value="est">EST (UTC-5)</option>
+                                    <option value="gmt">GMT (UTC+0)</option>
+                                    <option value="ist">IST (UTC+5:30)</option>
+                                    <option value="aest">AEST (UTC+10)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancelPersonalBtn">Cancel</button>
+                            <button type="submit" class="btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Account Settings Tab -->
+                <div class="tab-panel" id="account-tab">
+                    <div class="panel-header">
+                        <h2>Account Settings</h2>
+                        <p>Manage your account security and preferences</p>
+                    </div>
+
+                    <!-- Change Password -->
+                    <div class="settings-section">
+                        <h3>Change Password</h3>
+                        <form class="profile-form" id="passwordForm">
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword" placeholder="Enter current password">
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" placeholder="Enter new password">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm New Password</label>
+                                <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Privacy Settings -->
+                    <div class="settings-section">
+                        <h3>Privacy Settings</h3>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Profile Visibility</h4>
+                                    <p>Make your profile visible to other learners</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="profileVisibility" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Show Learning Progress</h4>
+                                    <p>Display your course progress publicly</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="showProgress">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Show Certificates</h4>
+                                    <p>Display earned certificates on your profile</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="showCertificates" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="settings-section danger-zone">
+                        <h3>Danger Zone</h3>
+                        <div class="danger-actions">
+                            <div class="danger-item">
+                                <div class="danger-info">
+                                    <h4>Deactivate Account</h4>
+                                    <p>Temporarily disable your account</p>
+                                </div>
+                                <button class="btn-danger-outline" id="deactivateBtn">Deactivate</button>
+                            </div>
+                            <div class="danger-item">
+                                <div class="danger-info">
+                                    <h4>Delete Account</h4>
+                                    <p>Permanently delete your account and all data</p>
+                                </div>
+                                <button class="btn-danger" id="deleteAccountBtn">Delete Account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div class="tab-panel" id="notifications-tab">
+                    <div class="panel-header">
+                        <h2>Notification Preferences</h2>
+                        <p>Choose what notifications you want to receive</p>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Email Notifications</h3>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Course Updates</h4>
+                                    <p>Get notified about new content in enrolled courses</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="emailCourseUpdates" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Promotional Emails</h4>
+                                    <p>Receive emails about new courses and special offers</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="emailPromotions" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Weekly Summary</h4>
+                                    <p>Get a weekly summary of your learning progress</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="emailWeeklySummary">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Push Notifications</h3>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>New Messages</h4>
+                                    <p>Get notified when you receive new messages</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="pushMessages" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Assignment Deadlines</h4>
+                                    <p>Reminders for upcoming assignment deadlines</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="pushDeadlines" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing Tab -->
+                <div class="tab-panel" id="billing-tab">
+                    <div class="panel-header">
+                        <h2>Billing & Subscription</h2>
+                        <p>Manage your subscription and payment methods</p>
+                    </div>
+
+                    <!-- Current Plan -->
+                    <div class="settings-section">
+                        <h3>Current Plan</h3>
+                        <div class="subscription-card">
+                            <div class="subscription-header">
+                                <div class="subscription-info">
+                                    <h4>Monthly Subscription</h4>
+                                    <p>Access to all courses</p>
+                                </div>
+                                <div class="subscription-price">
+                                    <span class="price">$49.99</span>
+                                    <span class="period">/month</span>
+                                </div>
+                            </div>
+                            <div class="subscription-details">
+                                <div class="detail-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>Unlimited course access</span>
+                                </div>
+                                <div class="detail-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>Certificates of completion</span>
+                                </div>
+                                <div class="detail-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>Priority support</span>
+                                </div>
+                            </div>
+                            <div class="subscription-actions">
+                                <button class="btn-secondary">Change Plan</button>
+                                <button class="btn-danger-outline">Cancel Subscription</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="settings-section">
+                        <h3>Payment Methods</h3>
+                        <div class="payment-methods">
+                            <div class="payment-card">
+                                <div class="payment-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                                    </svg>
+                                </div>
+                                <div class="payment-info">
+                                    <h4>Visa ending in 4242</h4>
+                                    <p>Expires 12/2025</p>
+                                </div>
+                                <div class="payment-actions">
+                                    <button class="btn-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="btn-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path
+                                                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                            </path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="btn-add-payment">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                Add Payment Method
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Billing History -->
+                    <div class="settings-section">
+                        <h3>Billing History</h3>
+                        <div class="billing-history">
+                            <div class="billing-item">
+                                <div class="billing-date">Jan 7, 2026</div>
+                                <div class="billing-desc">Monthly Subscription</div>
+                                <div class="billing-amount">$49.99</div>
+                                <button class="btn-link">Download</button>
+                            </div>
+                            <div class="billing-item">
+                                <div class="billing-date">Dec 7, 2025</div>
+                                <div class="billing-desc">Monthly Subscription</div>
+                                <div class="billing-amount">$49.99</div>
+                                <button class="btn-link">Download</button>
+                            </div>
+                            <div class="billing-item">
+                                <div class="billing-date">Nov 7, 2025</div>
+                                <div class="billing-desc">Monthly Subscription</div>
+                                <div class="billing-amount">$49.99</div>
+                                <button class="btn-link">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.profile-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                const tabName = this.dataset.tab;
+
+                // Remove active class from all tabs and panels
+                document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+
+                // Add active class to clicked tab and corresponding panel
+                this.classList.add('active');
+                document.getElementById(`${tabName}-tab`).classList.add('active');
+            });
+        });
+
+        // Personal Info Form
+        document.getElementById('personalInfoForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            document.getElementById('displayName').textContent = `${firstName} ${lastName}`;
+            document.getElementById('displayEmail').textContent = document.getElementById('email').value;
+            showNotification('Personal information updated successfully!', 'success');
+        });
+
+        // Password Form
+        document.getElementById('passwordForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword !== confirmPassword) {
+                showNotification('Passwords do not match!', 'error');
+                return;
+            }
+
+            showNotification('Password updated successfully!', 'success');
+            this.reset();
+        });
+
+        // Change Avatar
+        document.getElementById('changeAvatarBtn').addEventListener('click', () => {
+            showNotification('Avatar upload feature coming soon!', 'info');
+        });
+
+        // Deactivate Account
+        document.getElementById('deactivateBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to deactivate your account?')) {
+                showNotification('Account deactivation feature coming soon!', 'info');
+            }
+        });
+
+        // Delete Account
+        document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+            if (confirm('⚠️ WARNING: This will permanently delete your account and all data. This action cannot be undone. Are you absolutely sure?')) {
+                showNotification('Account deletion feature coming soon!', 'info');
+            }
+        });
+
+        // Navigation
+        document.getElementById('cartBtn').addEventListener('click', () => {
+            window.location.href = 'cart.html';
+        });
+
+        document.getElementById('signOutBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to sign out?')) {
+                showNotification('Signed out successfully!', 'success');
+                setTimeout(() => window.location.href = 'index.html', 1500);
+            }
+        });
+
+        // Cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('favlearn_cart')) || [];
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+        updateCartCount();
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const existingNotif = document.querySelector('.notification');
+            if (existingNotif) existingNotif.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed; top: 20px; right: 20px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' :
+                    type === 'error' ? 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' :
+                        'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'};
+                color: white; padding: 1rem 1.5rem; border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                z-index: 10000; font-weight: 500;
+                animation: slideIn 0.3s ease; max-width: 300px;
+            `;
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(400px); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            document.body.appendChild(notification);
+
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Load saved preferences from localStorage
+        function loadPreferences() {
+            const prefs = JSON.parse(localStorage.getItem('favlearn_preferences')) || {};
+
+            // Load toggle states
+            Object.keys(prefs).forEach(key => {
+                const element = document.getElementById(key);
+                if (element && element.type === 'checkbox') {
+                    element.checked = prefs[key];
+                }
+            });
+        }
+
+        // Save preferences to localStorage
+        document.querySelectorAll('.toggle-switch input').forEach(toggle => {
+            toggle.addEventListener('change', function () {
+                const prefs = JSON.parse(localStorage.getItem('favlearn_preferences')) || {};
+                prefs[this.id] = this.checked;
+                localStorage.setItem('favlearn_preferences', JSON.stringify(prefs));
+                showNotification('Preference updated!', 'success');
+            });
+        });
+
+        // Initialize
+        loadPreferences();
+    </script>
+</body>
+
+</html>

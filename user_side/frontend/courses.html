@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Browse our extensive catalog of online courses - Web Development, Design, Business, and more">
+    <title>Courses - FavLearn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Fixed Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Left Side: Logo and Navigation Links -->
+            <div class="nav-left">
+                <div class="logo-container" onclick="window.location.href='index.html'">
+                    <div class="logo-text">
+                        <img src="assets/FavLearn New Logo.png" alt="FavLearn Logo" class="logo-img">
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        Home
+                    </a>
+                    <a href="courses.html" class="nav-link active">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                        Courses
+                    </a>
+                    <a href="my-courses.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                        My Courses
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side: Cart and Profile -->
+            <div class="nav-right">
+                <!-- Auth Buttons -->
+                <div class="auth-buttons">
+                    <button class="auth-btn sign-out-btn" id="signOutBtn">
+                        <svg class="auth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Sign Out
+                    </button>
+                </div>
+                <button class="cart-btn" id="cartBtn">
+                    <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </button>
+                <button class="profile-btn" id="profileBtn">
+                    <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>My Profile</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="page-header-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>1,000+ Courses Available</span>
+                </div>
+                <h1 class="page-title">
+                    Explore Our <span class="gradient-text">Courses</span>
+                </h1>
+                <p class="page-description">
+                    Choose from our extensive catalog of courses taught by industry experts.
+                    Start learning today and advance your career.
+                </p>
+            </div>
+        </section>
+
+        <!-- Filters Section -->
+        <section class="filters-section">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label class="filter-label">Category:</label>
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="web-dev">Web Development</option>
+                        <option value="design">Design</option>
+                        <option value="business">Business</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="data-science">Data Science</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Level:</label>
+                    <select class="filter-select" id="levelFilter">
+                        <option value="all">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Sort By:</label>
+                    <select class="filter-select" id="sortFilter">
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Grid -->
+        <section class="courses-section">
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Course Card 1 -->
+                <div class="course-card" data-category="web-dev" data-level="beginner" data-course-id="1"
+                    data-course-title="Complete Web Development Bootcamp"
+                    data-course-desc="Master HTML, CSS, JavaScript, React, Node.js and more in this comprehensive bootcamp. Build 20+ real-world projects."
+                    data-course-category="Web Development" data-course-rating="4.9" data-course-reviews="12450"
+                    data-course-students="45230" data-course-price="3999" data-course-original-price="15999"
+                    data-course-badge="Bestseller">
+                    <div class="course-image">
+                        <div class="course-badge">Bestseller</div>
+                        <div class="course-category">Web Development</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Complete Web Development Bootcamp</h3>
+                        <p class="course-description">Master HTML, CSS, JavaScript, React, Node.js and more in this
+                            comprehensive bootcamp.</p>
+                        <div class="course-meta">
+                            <div class="course-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.9 (12,450)</span>
+                            </div>
+                            <div class="course-students">
+                                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                45,230 students
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="price-current">₹3,999</span>
+                                <span class="price-original">₹15,999</span>
+                            </div>
+                            <button class="btn-add-cart"
+                                onclick="addToCart(1, 'Complete Web Development Bootcamp', 3999)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="course-card" data-category="design" data-level="intermediate" data-course-id="2"
+                    data-course-title="UI/UX Design Masterclass"
+                    data-course-desc="Learn user interface and user experience design with Figma, Adobe XD, and modern design principles. Create stunning user experiences."
+                    data-course-category="Design" data-course-rating="4.8" data-course-reviews="8920"
+                    data-course-students="32150" data-course-price="2999" data-course-original-price="11999"
+                    data-course-badge="New">
+                    <div class="course-image">
+                        <div class="course-badge badge-new">New</div>
+                        <div class="course-category">Design</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">UI/UX Design Masterclass</h3>
+                        <p class="course-description">Learn user interface and user experience design with Figma, Adobe
+                            XD, and modern design principles.</p>
+                        <div class="course-meta">
+                            <div class="course-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.8 (8,920)</span>
+                            </div>
+                            <div class="course-students">
+                                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                32,150 students
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="price-current">₹2,999</span>
+                                <span class="price-original">₹11,999</span>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(2, 'UI/UX Design Masterclass', 2999)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="course-card" data-category="business" data-level="beginner" data-course-id="3"
+                    data-course-title="Digital Marketing Complete Course"
+                    data-course-desc="Master SEO, social media marketing, email marketing, and analytics to grow your business online. Learn from industry experts."
+                    data-course-category="Business" data-course-rating="4.7" data-course-reviews="15340"
+                    data-course-students="52780" data-course-price="3499" data-course-original-price="13999"
+                    data-course-badge="Popular">
+                    <div class="course-image">
+                        <div class="course-badge">Popular</div>
+                        <div class="course-category">Business</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Digital Marketing Complete Course</h3>
+                        <p class="course-description">Master SEO, social media marketing, email marketing, and analytics
+                            to grow your business online.</p>
+                        <div class="course-meta">
+                            <div class="course-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.7 (15,340)</span>
+                            </div>
+                            <div class="course-students">
+                                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                52,780 students
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="price-current">₹3,499</span>
+                                <span class="price-original">₹13,999</span>
+                            </div>
+                            <button class="btn-add-cart"
+                                onclick="addToCart(3, 'Digital Marketing Complete Course', 3499)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 4 -->
+                <div class="course-card" data-category="data-science" data-level="intermediate" data-course-id="4"
+                    data-course-title="Python for Data Science & Machine Learning"
+                    data-course-desc="Learn Python programming, data analysis with Pandas, visualization with Matplotlib, and machine learning with scikit-learn and TensorFlow."
+                    data-course-category="Data Science" data-course-rating="4.9" data-course-reviews="18650"
+                    data-course-students="67890" data-course-price="4499" data-course-original-price="17999"
+                    data-course-badge="Bestseller">
+                    <div class="course-image">
+                        <div class="course-badge">Bestseller</div>
+                        <div class="course-category">Data Science</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Python for Data Science & Machine Learning</h3>
+                        <p class="course-description">Learn Python, NumPy, Pandas, Matplotlib, Scikit-Learn, and
+                            TensorFlow for data analysis and ML.</p>
+                        <div class="course-meta">
+                            <div class="course-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.9 (18,650)</span>
+                            </div>
+                            <div class="course-students">
+                                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                67,890 students
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="price-current">₹4,499</span>
+                                <span class="price-original">₹17,999</span>
+                            </div>
+                            <button class="btn-add-cart"
+                                onclick="addToCart(4, 'Python for Data Science & Machine Learning', 4499)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 5 -->
+                <div class="course-card" data-category="web-dev" data-level="intermediate" data-course-id="5"
+                    data-course-title="React & Next.js - The Complete Guide"
+                    data-course-desc="Build modern, scalable web applications with React 18, Next.js 14, and TypeScript. Master server-side rendering and static generation."
+                    data-course-category="Web Development" data-course-rating="4.8" data-course-reviews="9420"
+                    data-course-students="28340" data-course-price="4999" data-course-original-price="19999"
+                    data-course-badge="New">
+                    <div class="course-image">
+                        <div class="course-badge badge-new">New</div>
+                        <div class="course-category">Web Development</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">React & Next.js - The Complete Guide</h3>
+                        <p class="course-description">Build modern, scalable web applications with React 18, Next.js 14,
+                            and TypeScript.</p>
+                        <div class="course-meta">
+                            <div class="course-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.8 (9,420)</span>
+                            </div>
+                            <div class="course-students">
+                                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                28,340 students
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="price-current">₹4,999</span>
+                                <span class="price-original">₹19,999</span>
+                            </div>
+                            <button class="btn-add-cart"
+                                onclick="addToCart(5, 'React & Next.js - The Complete Guide', 4999)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 6 -->
+                <div class="course-card" data-category="mobile-dev" data-level="beginner" data-course-id="6"
+                    data-course-title="iOS App Development with Swift"
+                    data-course-desc="Create stunning iOS apps from scratch using Swift and SwiftUI. Build real-world projects and publish to the App Store."
+                    data-course-category="Mobile Development" data-course-rating="4.7" data-course-reviews="11230"
+                    data-course-students="38560" data-course-price="3999" data-course-original-price="15999"
+                    data-course-badge="Popular">
+                    <div class="course-image">
+                        <div class="course-badge">Popular</div>
+                        <div class="course-category">Mobile Development</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">iOS App Development with Swift</h3>
+                        <p class="course-description">Create stunning iOS apps from scratch using Swift and SwiftUI.
+                            Build real-world projects and publish to the App Store.</p>
+                        <div class="course-meta">
+                            <div class="course-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.7 (11,230)</span>
+                            </div>
+                            <div class="course-students">
+                                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                38,560 students
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="price-current">₹3,999</span>
+                                <span class="price-original">₹15,999</span>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(6, 'iOS App Development with Swift', 3999)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 7 -->
+                <div class="course-card" data-category="business" data-level="intermediate" data-course-id="7"
+                    data-course-title="Project Management Professional (PMP)"
+                    data-course-desc="Prepare for PMP certification with comprehensive project management training, practice exams, and real-world case studies."
+                    data-course-category="Business" data-course-rating="4.8" data-course-reviews="14560"
+                    data-course-students="41670" data-course-price="5499" data-course-original-price="21999"
+                    data-course-badge="Bestseller">
+                    <div class="course-image">
+                        <div class="course-badge">Bestseller</div>
+                        <div class="course-category">Business</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Project Management Professional (PMP)</h3>
+                        <p class="course-description">Prepare for PMP certification with comprehensive project
+                            management training and practice exams.</p>
+                        <div class="course-meta">
+                            <div class="course-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.8 (14,560)</span>
+                            </div>
+                            <div class="course-students">
+                                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                41,670 students
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="price-current">₹5,499</span>
+                                <span class="price-original">₹21,999</span>
+                            </div>
+                            <button class="btn-add-cart"
+                                onclick="addToCart(7, 'Project Management Professional (PMP)', 5499)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 8 -->
+                <div class="course-card" data-category="marketing" data-level="beginner" data-course-id="8"
+                    data-course-title="Social Media Marketing Mastery"
+                    data-course-desc="Grow your brand on Instagram, Facebook, TikTok, LinkedIn, and YouTube with proven strategies and content creation techniques."
+                    data-course-category="Marketing" data-course-rating="4.6" data-course-reviews="7890"
+                    data-course-students="24560" data-course-price="1999" data-course-original-price="7999"
+                    data-course-badge="New">
+                    <div class="course-image">
+                        <div class="course-badge badge-new">New</div>
+                        <div class="course-category">Marketing</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Social Media Marketing Mastery</h3>
+                        <p class="course-description">Grow your brand on Instagram, Facebook, TikTok, LinkedIn, and
+                            YouTube with proven strategies.</p>
+                        <div class="course-meta">
+                            <div class="course-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.6 (7,890)</span>
+                            </div>
+                            <div class="course-students">
+                                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                24,560 students
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="price-current">₹1,999</span>
+                                <span class="price-original">₹7,999</span>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(8, 'Social Media Marketing Mastery', 1999)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 9 -->
+                <div class="course-card" data-category="data-science" data-level="intermediate" data-course-id="9"
+                    data-course-title="SQL & Database Design Masterclass"
+                    data-course-desc="Master SQL queries, database design, PostgreSQL, MySQL, and data modeling techniques for modern applications."
+                    data-course-category="Data Science" data-course-rating="4.8" data-course-reviews="13240"
+                    data-course-students="36450" data-course-price="3499" data-course-original-price="13999"
+                    data-course-badge="Popular">
+                    <div class="course-image">
+                        <div class="course-badge">Popular</div>
+                        <div class="course-category">Data Science</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">SQL & Database Design Masterclass</h3>
+                        <p class="course-description">Master SQL queries, database design, PostgreSQL, MySQL, and data
+                            modeling techniques.</p>
+                        <div class="course-meta">
+                            <div class="course-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.8 (13,240)</span>
+                            </div>
+                            <div class="course-students">
+                                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                36,450 students
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="price-current">₹3,499</span>
+                                <span class="price-original">₹13,999</span>
+                            </div>
+                            <button class="btn-add-cart"
+                                onclick="addToCart(9, 'SQL & Database Design Masterclass', 3499)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Cart functionality
+        let cartItems = [];
+
+        function addToCart(courseId, courseName, coursePrice) {
+            const existingItem = cartItems.find(item => item.id === courseId);
+
+            if (!existingItem) {
+                cartItems.push({
+                    id: courseId,
+                    name: courseName,
+                    price: coursePrice
+                });
+
+                updateCartBadge();
+                showNotification(`"${courseName}" added to cart!`, 'success');
+            } else {
+                showNotification('Course already in cart!', 'info');
+            }
+        }
+
+        function updateCartBadge() {
+            const cartBadge = document.querySelector('.cart-badge');
+            if (cartBadge) {
+                cartBadge.textContent = cartItems.length;
+                cartBadge.style.transition = 'transform 0.2s';
+                cartBadge.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    cartBadge.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Courses page loaded!');
+
+            // Cart button
+            const cartBtn = document.getElementById('cartBtn');
+            if (cartBtn) {
+                cartBtn.addEventListener('click', function () {
+                    if (cartItems.length === 0) {
+                        showNotification('Your cart is empty', 'info');
+                    } else {
+                        showNotification(`You have ${cartItems.length} course(s) in your cart`, 'info');
+                    }
+                });
+            }
+
+            // Profile button
+            const profileBtn = document.getElementById('profileBtn');
+            if (profileBtn) {
+                profileBtn.addEventListener('click', function () {
+                    window.location.href = 'profile.html';
+                });
+            }
+
+            // Sign Out button
+            const signOutBtn = document.getElementById('signOutBtn');
+            if (signOutBtn) {
+                signOutBtn.addEventListener('click', function () {
+                    if (confirm('Are you sure you want to sign out?')) {
+                        showNotification('Signed out successfully!', 'success');
+                    }
+                });
+            }
+
+            // Filter functionality
+            const categoryFilter = document.getElementById('categoryFilter');
+            const levelFilter = document.getElementById('levelFilter');
+
+            if (categoryFilter) {
+                categoryFilter.addEventListener('change', filterCourses);
+            }
+            if (levelFilter) {
+                levelFilter.addEventListener('change', filterCourses);
+            }
+        });
+
+        // Filter courses
+        function filterCourses() {
+            const categoryValue = document.getElementById('categoryFilter').value;
+            const levelValue = document.getElementById('levelFilter').value;
+            const courseCards = document.querySelectorAll('.course-card');
+
+            courseCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const cardLevel = card.getAttribute('data-level');
+
+                const categoryMatch = categoryValue === 'all' || cardCategory === categoryValue;
+                const levelMatch = levelValue === 'all' || cardLevel === levelValue;
+
+                if (categoryMatch && levelMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Make course cards clickable (navigate to detail page with course data)
+        document.querySelectorAll('.course-card').forEach(card => {
+            card.addEventListener('click', function (e) {
+                // Don't navigate if clicking the "Add to Cart" button
+                if (!e.target.closest('.btn-add-cart')) {
+                    // Get course data from data attributes
+                    const courseData = {
+                        id: this.dataset.courseId,
+                        title: this.dataset.courseTitle,
+                        desc: this.dataset.courseDesc,
+                        category: this.dataset.courseCategory,
+                        rating: this.dataset.courseRating,
+                        reviews: this.dataset.courseReviews,
+                        students: this.dataset.courseStudents,
+                        price: this.dataset.coursePrice,
+                        originalPrice: this.dataset.courseOriginalPrice,
+                        badge: this.dataset.courseBadge
+                    };
+
+                    // Create URL parameters
+                    const params = new URLSearchParams(courseData);
+                    window.location.href = `course-detail.html?${params.toString()}`;
+                }
+            });
+
+            // Add pointer cursor to indicate clickability
+            card.style.cursor = 'pointer';
+        });
+
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const existingNotif = document.querySelector('.notification');
+            if (existingNotif) {
+                existingNotif.remove();
+            }
+
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+
+            let bgColor;
+            switch (type) {
+                case 'success':
+                    bgColor = 'linear-gradient(135deg, #2ECC71 0%, #27AE60 100%)';
+                    break;
+                case 'error':
+                    bgColor = 'linear-gradient(135deg, #E74C3C 0%, #C0392B 100%)';
+                    break;
+                case 'warning':
+                    bgColor = 'linear-gradient(135deg, #F39C12 0%, #F1C40F 100%)';
+                    break;
+                default:
+                    bgColor = 'linear-gradient(135deg, #3498DB 0%, #2980B9 100%)';
+            }
+
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${bgColor};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                z-index: 10000;
+                font-weight: 500;
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+            `;
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(400px); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(400px); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // ========================================
+        // CART FUNCTIONALITY
+        // ========================================
+
+        // Initialize cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('favlearn_cart')) || [];
+
+        // Update cart count badge
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                cartCount.textContent = cart.length;
+            }
+        }
+
+        // Add to cart function
+        function addToCart(courseId, courseTitle, coursePrice) {
+            // Get course data from the card
+            const courseCard = document.querySelector(`[data-course-id="${courseId}"]`);
+            if (!courseCard) return;
+
+            const courseData = {
+                id: courseCard.dataset.courseId,
+                title: courseCard.dataset.courseTitle,
+                desc: courseCard.dataset.courseDesc,
+                category: courseCard.dataset.courseCategory,
+                rating: courseCard.dataset.courseRating,
+                reviews: courseCard.dataset.courseReviews,
+                students: courseCard.dataset.courseStudents,
+                price: courseCard.dataset.coursePrice,
+                originalPrice: courseCard.dataset.courseOriginalPrice,
+                badge: courseCard.dataset.courseBadge
+            };
+
+            // Check if course already in cart
+            const existingItem = cart.find(item => item.id === courseId);
+            if (existingItem) {
+                showNotification('Course already in cart!', 'warning');
+                return;
+            }
+
+            // Add to cart
+            cart.push(courseData);
+            localStorage.setItem('favlearn_cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification(`"${courseTitle}" added to cart!`, 'success');
+        }
+
+        // Handle "Add to Cart" button clicks
+        document.querySelectorAll('.btn-add-cart').forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.stopPropagation(); // Prevent card click event
+
+                // Extract course info from onclick attribute or data
+                const courseCard = this.closest('.course-card');
+                if (courseCard) {
+                    const courseId = courseCard.dataset.courseId;
+                    const courseTitle = courseCard.dataset.courseTitle;
+                    const coursePrice = courseCard.dataset.coursePrice;
+                    addToCart(courseId, courseTitle, coursePrice);
+                }
+            });
+        });
+
+        // Cart button navigation
+        const cartBtn = document.getElementById('cartBtn');
+        if (cartBtn) {
+            cartBtn.addEventListener('click', () => {
+                window.location.href = 'cart.html';
+            });
+        }
+
+        // Initialize cart count on page load
+        updateCartCount();
+    </script>
+</body>
+
+</html>

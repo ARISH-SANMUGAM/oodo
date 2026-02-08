@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice - FavLearn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo-container" onclick="window.location.href='index.html'">
+                    <div class="logo-text">
+                        <img src="assets/FavLearn New Logo.png" alt="FavLearn Logo" class="logo-img">
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="courses.html" class="nav-link">Courses</a>
+                    <a href="my-courses.html" class="nav-link">My Courses</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon-btn" id="cartBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="nav-icon-btn" id="profileBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="btn-sign-in" id="signOutBtn">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Invoice Page -->
+    <main class="invoice-page">
+        <div class="invoice-container">
+            <!-- Success Message -->
+            <div class="success-banner">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="success-content">
+                    <h2>Payment Successful!</h2>
+                    <p>Your order has been confirmed. You can now access your course.</p>
+                </div>
+            </div>
+
+            <!-- Invoice -->
+            <div class="invoice-wrapper" id="invoiceContent">
+                <div class="invoice-card">
+                    <!-- Invoice Header -->
+                    <div class="invoice-header">
+                        <div class="header-left">
+                            <div class="logo-wrapper">
+                                <img src="assets/FavLearn New Logo.png" alt="FavLearn Logo" class="logo-img">
+                            </div>
+                            <div class="business-info">
+                                <p><strong>FavLearn Education Pvt. Ltd.</strong></p>
+                                <p>123, Tech Park, Tidel Road, Chennai - 600001</p>
+                                <p>Phone: +91 90030 XXXXX | Email: billing@favlearn.com</p>
+                                <p>GSTIN: 33AABCU9603R1ZM</p>
+                            </div>
+                        </div>
+                        <div class="header-right">
+                            <div class="invoice-badge-container">
+                                <span class="paid-badge">PAID</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Invoice Info -->
+                    <div class="invoice-info-section">
+                        <div class="invoice-info-left">
+                            <h3>Billed To:</h3>
+                            <div class="customer-card">
+                                <p class="customer-name" id="customerName">John Doe</p>
+                                <p class="customer-company" id="customerCompany">Individual Receipt</p>
+                                <div class="customer-contact-info">
+                                    <p id="customerEmail">
+                                        <svg viewBox="0 0 24 24" class="info-icon">
+                                            <path
+                                                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                            </path>
+                                            <polyline points="22,6 12,13 2,6"></polyline>
+                                        </svg>
+                                        <span>john.doe@example.com</span>
+                                    </p>
+                                    <p id="customerPhone">
+                                        <svg viewBox="0 0 24 24" class="info-icon">
+                                            <path
+                                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                            </path>
+                                        </svg>
+                                        <span>+91 98765 43210</span>
+                                    </p>
+                                    <p id="customerAddress">
+                                        <svg viewBox="0 0 24 24" class="info-icon">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                            <circle cx="12" cy="10" r="3"></circle>
+                                        </svg>
+                                        <span>123 Main Street, Chennai, Tamil Nadu - 600001</span>
+                                    </p>
+                                    <p id="customerCountry">
+                                        <svg viewBox="0 0 24 24" class="info-icon">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        </svg>
+                                        <span>India</span>
+                                    </p>
+                                    <p id="customerGST" style="display: none;">
+                                        <svg viewBox="0 0 24 24" class="info-icon">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        </svg>
+                                        <strong>GSTIN:</strong> <span>-</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="invoice-info-right">
+                            <div class="invoice-detail">
+                                <span class="detail-label">Invoice Number:</span>
+                                <span class="detail-value" id="invoiceNumber">SO00001</span>
+                            </div>
+                            <div class="invoice-detail">
+                                <span class="detail-label">Invoice Date:</span>
+                                <span class="detail-value" id="invoiceDate">07 Feb 2026</span>
+                            </div>
+                            <div class="invoice-detail">
+                                <span class="detail-label">Due Date:</span>
+                                <span class="detail-value" id="dueDate">07 Feb 2026</span>
+                            </div>
+                            <div class="invoice-detail">
+                                <span class="detail-label">Payment Terms:</span>
+                                <span class="detail-value">Due on Receipt</span>
+                            </div>
+                            <div class="invoice-detail">
+                                <span class="detail-label">Order ID:</span>
+                                <span class="detail-value" id="orderId">ORD1707311210123</span>
+                            </div>
+                            <div class="invoice-detail">
+                                <span class="detail-label">Paid On:</span>
+                                <span class="detail-value" id="paidOn">07 Feb 2026, 12:30 PM</span>
+                            </div>
+                            <div class="invoice-detail">
+                                <span class="detail-label">Payment Method:</span>
+                                <span class="detail-value" id="paymentMethod">UPI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Invoice Items -->
+                    <div class="invoice-items">
+                        <table class="invoice-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Discount</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="width: 40%;">
+                                        <div class="course-details">
+                                            <h4 id="invoiceCourseName">Complete Web Development Bootcamp</h4>
+                                            <p id="invoiceCourseCategory">Web Development - Lifetime Access</p>
+                                        </div>
+                                    </td>
+                                    <td>1</td>
+                                    <td id="invoiceCoursePrice">₹3,999</td>
+                                    <td class="discount-cell" id="invoiceDiscount">-₹2,999</td>
+                                    <td id="invoiceSubtotal" style="font-weight: 700;">₹1,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Invoice Summary -->
+                    <div class="invoice-summary">
+                        <div class="summary-rows">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="summarySubtotal">₹1,000</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>GST (18%):</span>
+                                <span id="summaryGST">₹180</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total">
+                                <span>Total Paid:</span>
+                                <span id="summaryTotal" style="color: #059669;">₹1,180</span>
+                            </div>
+                            <div class="summary-row balance">
+                                <span>Balance Due:</span>
+                                <span style="font-weight: 700; color: #111827;">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment & Bank Info -->
+                    <div class="invoice-payment-details">
+                        <div class="bank-info">
+                            <h3>Payment Options:</h3>
+                            <div class="payment-grid">
+                                <div class="bank-details">
+                                    <p><strong>Bank Transfer:</strong></p>
+                                    <p>Bank: HDFC Bank</p>
+                                    <p>A/c Name: FavLearn Education Pvt Ltd</p>
+                                    <p>A/c No: 502000XXXX7890</p>
+                                    <p>IFSC: HDFC0001234</p>
+                                </div>
+                                <div class="upi-details">
+                                    <p><strong>UPI Payment:</strong></p>
+                                    <p>UPI ID: favlearn@hdfcbank</p>
+                                    <div class="qr-placeholder" id="qrCodePlaceholder">
+                                        <!-- Simulating QR code with SVG -->
+                                        <svg viewBox="0 0 100 100" width="80" height="80">
+                                            <rect width="100" height="100" fill="#f3f4f6" />
+                                            <path d="M10 10h30v30h-30zM60 10h30v30h-30zM10 60h30v30h-30z"
+                                                fill="#111827" />
+                                            <rect x="20" y="20" width="10" height="10" fill="#fff" />
+                                            <rect x="70" y="20" width="10" height="10" fill="#fff" />
+                                            <rect x="20" y="70" width="10" height="10" fill="#fff" />
+                                            <circle cx="75" cy="75" r="10" fill="#FF6B35" />
+                                        </svg>
+                                        <p style="font-size: 0.7rem; color: #6b7280; margin-top: 5px;">Scan to Pay</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms & Notes -->
+                    <div class="invoice-notes-section">
+                        <div class="notes-box">
+                            <h4>Notes:</h4>
+                            <p>This is a digitally signed invoice. Payment has been received in full.</p>
+                            <p>For any refund requests, please refer to our 30-day money-back guarantee policy.</p>
+                        </div>
+                        <div class="terms-box">
+                            <h4>Terms & Conditions:</h4>
+                            <p>• Courses are for individual use only.</p>
+                            <p>• Content sharing is strictly prohibited.</p>
+                            <p>• Refund policy applies within 30 days of purchase.</p>
+                            <p>• Late payment charges of 2% per month apply to overdue invoices.</p>
+                        </div>
+                    </div>
+
+                    <!-- Invoice Footer -->
+                    <div class="invoice-footer">
+                        <div class="footer-note">
+                            <h4>Thank you for your purchase!</h4>
+                            <p>Enjoy your learning journey with FavLearn.</p>
+                        </div>
+                        <div class="footer-company">
+                            <p><strong>FavLearn Education Pvt. Ltd.</strong></p>
+                            <p>GSTIN: 33AABCU9603R1ZM</p>
+                            <p>Chennai, Tamil Nadu, India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="invoice-actions">
+                <button class="btn-download" id="downloadBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download Invoice
+                </button>
+                <button class="btn-my-courses" id="myCoursesBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                    Go to My Courses
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        // Load order data
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+        const orderData = JSON.parse(localStorage.getItem('current_order') || '{}');
+
+        function loadInvoiceData() {
+            if (orderData && orderData.orderId) {
+                // Customer info
+                document.getElementById('customerName').textContent = orderData.billingInfo.name;
+                document.getElementById('customerCompany').textContent = orderData.billingInfo.company || 'Individual Receipt';
+                document.getElementById('customerEmail').querySelector('span').textContent = orderData.billingInfo.email;
+                document.getElementById('customerPhone').querySelector('span').textContent = orderData.billingInfo.phone;
+                document.getElementById('customerAddress').querySelector('span').textContent = `
+                    ${orderData.billingInfo.address}, ${orderData.billingInfo.city}, ${orderData.billingInfo.state} - ${orderData.billingInfo.pincode}
+                `;
+                document.getElementById('customerCountry').querySelector('span').textContent = orderData.billingInfo.country || 'India';
+
+                const gstField = document.getElementById('customerGST');
+                if (orderData.billingInfo.gstin) {
+                    gstField.style.display = 'flex';
+                    gstField.querySelector('span').textContent = orderData.billingInfo.gstin;
+                } else {
+                    gstField.style.display = 'none';
+                }
+
+                // Invoice details
+                // Course info
+                document.getElementById('invoiceCourseName').textContent = orderData.courseName;
+                document.getElementById('invoiceCourseCategory').textContent = orderData.courseCategory || 'Web Development';
+                document.getElementById('invoiceCoursePrice').textContent = orderData.coursePrice;
+                document.getElementById('invoiceDiscount').textContent = orderData.discountAmount;
+                document.getElementById('invoiceSubtotal').textContent = orderData.subtotal;
+
+                // Summary info
+                document.getElementById('summarySubtotal').textContent = orderData.subtotal;
+                document.getElementById('summaryGST').textContent = orderData.gstAmount;
+                document.getElementById('summaryTotal').textContent = orderData.total;
+
+                // Payment Method
+                document.getElementById('paymentMethod').textContent = orderData.paymentMethod.replace('CARD', 'Credit/Debit Card').replace('NETBANKING', 'Net Banking').replace('WALLET', 'Wallet');
+
+                // Date formatting
+                const date = new Date(orderData.orderDate);
+                const formattedDate = date.toLocaleDateString('en-IN', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+
+                document.getElementById('invoiceDate').textContent = formattedDate;
+                document.getElementById('dueDate').textContent = formattedDate; // Due on receipt
+
+                document.getElementById('paidOn').textContent = date.toLocaleDateString('en-IN', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                // Invoice details with So00001 start
+                let assignedInvoice = localStorage.getItem(`invoice_assigned_${orderData.orderId}`);
+                if (!assignedInvoice) {
+                    let invoiceCount = localStorage.getItem('invoice_sequence') || 1;
+                    assignedInvoice = 'So' + String(invoiceCount).padStart(5, '0');
+                    localStorage.setItem(`invoice_assigned_${orderData.orderId}`, assignedInvoice);
+                    localStorage.setItem('invoice_sequence', parseInt(invoiceCount) + 1);
+                }
+
+                document.getElementById('invoiceNumber').textContent = assignedInvoice;
+                document.getElementById('orderId').textContent = orderData.orderId;
+
+                // Save to enrolled courses
+                const enrolledCourses = JSON.parse(localStorage.getItem('enrolled_courses') || '[]');
+                if (!enrolledCourses.find(c => c.courseId === orderData.courseId)) {
+                    enrolledCourses.push({
+                        courseId: orderData.courseId,
+                        courseName: orderData.courseName,
+                        enrolledDate: orderData.orderDate,
+                        validity: 'Lifetime',
+                        progress: 0,
+                        orderId: orderData.orderId
+                    });
+                    localStorage.setItem('enrolled_courses', JSON.stringify(enrolledCourses));
+                }
+            }
+        }
+
+        // Download invoice as PDF
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const element = document.getElementById('invoiceContent');
+            const currentOrderId = new URLSearchParams(window.location.search).get('orderId') || 'Order';
+
+            const opt = {
+                margin: [10, 10, 10, 10],
+                filename: `FavLearn_Invoice_${currentOrderId}.pdf`,
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: {
+                    scale: 3,
+                    useCORS: true,
+                    logging: false,
+                    letterRendering: true
+                },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Before generating, slightly adjust element style for PDF
+            element.style.boxShadow = 'none';
+            element.style.border = '1px solid #e5e7eb';
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Restore styles after download
+                element.style.boxShadow = '';
+                element.style.border = '';
+                showNotification('Invoice downloaded successfully!', 'success');
+            }).catch(err => {
+                console.error('PDF Error:', err);
+                showNotification('Error generating PDF. Please try again.', 'error');
+            });
+        });
+
+        // Go to My Courses
+        document.getElementById('myCoursesBtn').addEventListener('click', () => {
+            window.location.href = 'my-courses.html';
+        });
+
+        // Navigation
+        document.getElementById('cartBtn').addEventListener('click', () => {
+            window.location.href = 'cart.html';
+        });
+
+        document.getElementById('profileBtn').addEventListener('click', () => {
+            window.location.href = 'profile.html';
+        });
+
+        document.getElementById('signOutBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to sign out?')) {
+                showNotification('Signed out successfully!', 'success');
+            }
+        });
+
+        // Cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('favlearn_cart')) || [];
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const existingNotif = document.querySelector('.notification');
+            if (existingNotif) existingNotif.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed; top: 20px; right: 20px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' :
+                    type === 'error' ? 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' :
+                        'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'};
+                color: white; padding: 1rem 1.5rem; border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                z-index: 10000; font-weight: 500;
+                animation: slideIn 0.3s ease; max-width: 300px;
+            `;
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(400px); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            document.body.appendChild(notification);
+
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Initialize
+        loadInvoiceData();
+        updateCartCount();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Course Details - FavLearn Online Learning Platform">
+    <title id="courseTitle">Course Details - FavLearn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Fixed Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo-container" onclick="window.location.href='index.html'">
+                    <div class="logo-text">
+                        <img src="assets/FavLearn New Logo.png" alt="FavLearn Logo" class="logo-img">
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        Home
+                    </a>
+                    <a href="courses.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                        Courses
+                    </a>
+                    <a href="my-courses.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                        My Courses
+                    </a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="auth-buttons">
+                    <button class="auth-btn sign-out-btn" id="signOutBtn">
+                        <svg class="auth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Sign Out
+                    </button>
+                </div>
+                <button class="cart-btn" id="cartBtn">
+                    <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </button>
+                <button class="profile-btn" id="profileBtn">
+                    <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>My Profile</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content course-detail-page">
+        <!-- Course Hero Section -->
+        <section class="course-hero">
+            <div class="course-hero-container">
+                <div class="course-hero-content">
+                    <!-- Breadcrumb -->
+                    <div class="breadcrumb">
+                        <a href="index.html">Home</a>
+                        <span>/</span>
+                        <a href="courses.html">Courses</a>
+                        <span>/</span>
+                        <span id="breadcrumbTitle">Course Details</span>
+                    </div>
+
+                    <!-- Course Badge -->
+                    <div class="course-detail-badge">
+                        <span class="badge-dot"></span>
+                        <span id="courseCategory">Web Development</span>
+                    </div>
+
+                    <!-- Course Title -->
+                    <h1 class="course-detail-title" id="courseMainTitle">
+                        Complete Web Development Bootcamp
+                    </h1>
+
+                    <!-- Course Short Description -->
+                    <p class="course-detail-description" id="courseShortDesc">
+                        Master HTML, CSS, JavaScript, React, Node.js and more. Build real-world projects and become a
+                        professional full-stack developer.
+                    </p>
+
+                    <!-- Course Meta Info -->
+                    <div class="course-hero-meta">
+                        <div class="meta-item">
+                            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                            <span class="stars">⭐⭐⭐⭐</span>
+                            <span id="courseRating">4.7/5 (12,450 reviews)</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span id="courseStudents">45,230 learners enrolled</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span id="courseUpdated">Last updated: January 2026</span>
+                        </div>
+                    </div>
+
+                    <!-- What's Included (Inline) -->
+                    <div class="whats-included-inline">
+                        <h3 class="included-inline-title">What's Included</h3>
+                        <div class="included-grid">
+                            <div class="included-item">
+                                <div class="included-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                                    </svg>
+                                </div>
+                                <div class="included-content">
+                                    <h3>52 Hours of Video</h3>
+                                    <p>On-demand video content</p>
+                                </div>
+                            </div>
+                            <div class="included-item">
+                                <div class="included-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                    </svg>
+                                </div>
+                                <div class="included-content">
+                                    <h3>12 Modules</h3>
+                                    <p>Comprehensive curriculum</p>
+                                </div>
+                            </div>
+                            <div class="included-item">
+                                <div class="included-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        <polyline points="10 9 9 9 8 9"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="included-content">
+                                    <h3>Certificate of Completion</h3>
+                                    <p>Shareable on LinkedIn</p>
+                                </div>
+                            </div>
+                            <div class="included-item">
+                                <div class="included-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path
+                                            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div class="included-content">
+                                    <h3>Q&A Support</h3>
+                                    <p>Ask questions anytime</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing Card (Sticky) -->
+                <div class="pricing-card-sticky">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <div class="pricing-badge">Limited Time Offer</div>
+                            <div class="pricing-amount">
+                                <span class="price-main" id="priceMonthly">₹3,999</span>
+                                <span class="price-period">/month</span>
+                            </div>
+                            <div class="price-original">
+                                <span id="priceOriginal">₹15,999</span>
+                                <span class="discount-badge">75% OFF</span>
+                            </div>
+                        </div>
+
+                        <div class="pricing-options">
+                            <button class="pricing-option active" data-plan="monthly">
+                                <span class="option-label">Monthly</span>
+                                <span class="option-price">₹3,999/mo</span>
+                            </button>
+                            <button class="pricing-option" data-plan="yearly">
+                                <span class="option-label">Yearly</span>
+                                <span class="option-price">₹31,999/yr</span>
+                                <span class="option-save">Save 33%</span>
+                            </button>
+                        </div>
+
+                        <div class="pricing-features">
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>2 modules free trial</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Cancel anytime</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Auto-renews monthly</span>
+                            </div>
+                        </div>
+
+                        <div class="pricing-cta">
+                            <button class="btn-cta-primary">Start 2 Modules Free</button>
+                            <button class="btn-cta-secondary">Subscribe Now</button>
+                        </div>
+
+                        <div class="pricing-guarantee">
+                            <svg class="guarantee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            <span>30-day money-back guarantee</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Curriculum Section -->
+        <section class="curriculum-section">
+            <div class="section-container">
+                <div class="curriculum-header">
+                    <h2 class="section-title">Course Curriculum</h2>
+                    <p class="section-subtitle">12 modules • 156 lessons • 52h total length</p>
+                </div>
+
+                <div class="curriculum-list">
+                    <!-- Module 1 -->
+                    <div class="curriculum-module">
+                        <div class="module-header">
+                            <div class="module-title-section">
+                                <button class="module-toggle">
+                                    <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
+                                <div class="module-info">
+                                    <h3 class="module-title">Module 1: Introduction to Web Development</h3>
+                                    <p class="module-meta">8 lessons • 3h 45m</p>
+                                </div>
+                            </div>
+                            <div class="module-status">
+                                <span class="preview-badge">2 Free Previews</span>
+                            </div>
+                        </div>
+                        <div class="module-content">
+                            <div class="lesson-item preview-available">
+                                <div class="lesson-info">
+                                    <svg class="lesson-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    <span class="lesson-title">Welcome to the Course</span>
+                                </div>
+                                <div class="lesson-meta">
+                                    <span class="preview-label">FREE PREVIEW</span>
+                                    <span class="lesson-duration">12:34</span>
+                                </div>
+                            </div>
+                            <div class="lesson-item preview-available">
+                                <div class="lesson-info">
+                                    <svg class="lesson-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    <span class="lesson-title">How the Web Works</span>
+                                </div>
+                                <div class="lesson-meta">
+                                    <span class="preview-label">FREE PREVIEW</span>
+                                    <span class="lesson-duration">18:22</span>
+                                </div>
+                            </div>
+                            <div class="lesson-item locked">
+                                <div class="lesson-info">
+                                    <svg class="lesson-icon lock-icon" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                    <span class="lesson-title">Setting Up Your Development Environment</span>
+                                </div>
+                                <div class="lesson-meta">
+                                    <span class="lesson-duration">25:10</span>
+                                </div>
+                            </div>
+                            <div class="lesson-item locked">
+                                <div class="lesson-info">
+                                    <svg class="lesson-icon lock-icon" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                    <span class="lesson-title">Your First HTML Page</span>
+                                </div>
+                                <div class="lesson-meta">
+                                    <span class="lesson-duration">32:45</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Module 2 -->
+                    <div class="curriculum-module">
+                        <div class="module-header">
+                            <div class="module-title-section">
+                                <button class="module-toggle">
+                                    <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
+                                <div class="module-info">
+                                    <h3 class="module-title">Module 2: HTML Fundamentals</h3>
+                                    <p class="module-meta">12 lessons • 4h 20m</p>
+                                </div>
+                            </div>
+                            <div class="module-status">
+                                <svg class="lock-icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Module 3 -->
+                    <div class="curriculum-module">
+                        <div class="module-header">
+                            <div class="module-title-section">
+                                <button class="module-toggle">
+                                    <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
+                                <div class="module-info">
+                                    <h3 class="module-title">Module 3: CSS Styling & Layouts</h3>
+                                    <p class="module-meta">15 lessons • 5h 10m</p>
+                                </div>
+                            </div>
+                            <div class="module-status">
+                                <svg class="lock-icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More modules indicator -->
+                    <div class="more-modules">
+                        <p>+ 9 more modules covering JavaScript, React, Node.js, Databases & Deployment</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instructor Section -->
+        <section class="instructor-section">
+            <div class="section-container">
+                <h2 class="section-title">Your Instructor</h2>
+                <div class="instructor-card">
+                    <div class="instructor-avatar">
+                        <div class="avatar-placeholder">JD</div>
+                    </div>
+                    <div class="instructor-info">
+                        <h3 class="instructor-name">John Doe</h3>
+                        <p class="instructor-title">Senior Full-Stack Developer & Educator</p>
+                        <div class="instructor-stats">
+                            <div class="stat">
+                                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polygon
+                                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                    </polygon>
+                                </svg>
+                                <span>4.9 Instructor Rating</span>
+                            </div>
+                            <div class="stat">
+                                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                <span>150,000+ Students</span>
+                            </div>
+                            <div class="stat">
+                                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                                </svg>
+                                <span>15 Courses</span>
+                            </div>
+                        </div>
+                        <p class="instructor-bio">
+                            John is a seasoned full-stack developer with over 10 years of experience building web
+                            applications for Fortune 500 companies. He's passionate about teaching and has helped
+                            thousands of students launch their careers in web development. His teaching style focuses on
+                            practical, real-world projects that prepare you for the job market.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-container">
+                <h2 class="cta-title">Ready to Start Learning?</h2>
+                <p class="cta-description">Join 45,000+ students and start your journey today</p>
+                <div class="cta-buttons">
+                    <button class="btn-cta-large primary">Start Free Trial</button>
+                    <button class="btn-cta-large secondary">View All Plans</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Module toggle functionality
+        document.querySelectorAll('.module-toggle').forEach(button => {
+            button.addEventListener('click', function () {
+                const module = this.closest('.curriculum-module');
+                const content = module.querySelector('.module-content');
+                const icon = this.querySelector('.toggle-icon');
+
+                if (content) {
+                    module.classList.toggle('expanded');
+                    if (module.classList.contains('expanded')) {
+                        content.style.display = 'block';
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        content.style.display = 'none';
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                }
+            });
+        });
+
+        // Pricing plan toggle
+        document.querySelectorAll('.pricing-option').forEach(button => {
+            button.addEventListener('click', function () {
+                document.querySelectorAll('.pricing-option').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+
+                const plan = this.dataset.plan;
+                const priceMain = document.querySelector('.price-main');
+
+                if (plan === 'monthly') {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const coursePrice = urlParams.get('price');
+                    priceMain.textContent = coursePrice ? `₹${parseInt(coursePrice).toLocaleString('en-IN')}` : '₹3,999';
+                    document.querySelector('.price-period').textContent = '/month';
+                } else {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const coursePrice = urlParams.get('price');
+                    // Simple annual calculation (10x monthly)
+                    const annualPrice = coursePrice ? Math.round(parseInt(coursePrice) * 10 * 0.8) : 31999;
+                    priceMain.textContent = `₹${annualPrice.toLocaleString('en-IN')}`;
+                    document.querySelector('.price-period').textContent = '/year';
+                }
+            });
+        });
+
+        // CTA buttons
+        document.querySelectorAll('.btn-cta-primary, .btn-cta-large.primary').forEach(btn => {
+            btn.addEventListener('click', () => {
+                showNotification('Starting your 2 modules free trial!', 'success');
+            });
+        });
+
+        document.querySelectorAll('.btn-cta-secondary, .btn-cta-large.secondary').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const urlParams = new URLSearchParams(window.location.search);
+                const courseId = urlParams.get('id');
+                if (courseId) {
+                    window.location.href = `checkout.html?courseId=${courseId}`;
+                } else {
+                    window.location.href = 'checkout.html';
+                }
+            });
+        });
+
+        // Navigation
+        document.getElementById('signOutBtn')?.addEventListener('click', () => {
+            if (confirm('Are you sure you want to sign out?')) {
+                showNotification('Signed out successfully!', 'success');
+            }
+        });
+
+        document.getElementById('cartBtn')?.addEventListener('click', () => {
+            showNotification('Cart feature coming soon!', 'info');
+        });
+
+        document.getElementById('profileBtn')?.addEventListener('click', () => {
+            window.location.href = 'profile.html';
+        });
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const existingNotif = document.querySelector('.notification');
+            if (existingNotif) existingNotif.remove();
+
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+
+            let bgColor;
+            switch (type) {
+                case 'success': bgColor = 'linear-gradient(135deg, #2ECC71 0%, #27AE60 100%)'; break;
+                case 'error': bgColor = 'linear-gradient(135deg, #E74C3C 0%, #C0392B 100%)'; break;
+                case 'warning': bgColor = 'linear-gradient(135deg, #F39C12 0%, #F1C40F 100%)'; break;
+                default: bgColor = 'linear-gradient(135deg, #3498DB 0%, #2980B9 100%)';
+            }
+
+            notification.style.cssText = `
+                position: fixed; top: 100px; right: 20px;
+                background: ${bgColor}; color: white;
+                padding: 1rem 1.5rem; border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                z-index: 10000; font-weight: 500;
+                animation: slideIn 0.3s ease; max-width: 300px;
+            `;
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(400px); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            document.body.appendChild(notification);
+
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Load course data from URL parameters
+        function loadCourseData() {
+            const urlParams = new URLSearchParams(window.location.search);
+
+            // Get course data from URL
+            const courseData = {
+                title: urlParams.get('title'),
+                desc: urlParams.get('desc'),
+                category: urlParams.get('category'),
+                rating: urlParams.get('rating'),
+                reviews: urlParams.get('reviews'),
+                students: urlParams.get('students'),
+                price: urlParams.get('price'),
+                originalPrice: urlParams.get('originalPrice'),
+                badge: urlParams.get('badge')
+            };
+
+            // Only update if we have course data
+            if (courseData.title) {
+                // Update page title
+                document.title = `${courseData.title} - FavLearn`;
+
+                // Update breadcrumb
+                document.getElementById('breadcrumbTitle').textContent = courseData.title;
+
+                // Update course category badge
+                document.getElementById('courseCategory').textContent = courseData.category;
+
+                // Update course title
+                document.getElementById('courseMainTitle').textContent = courseData.title;
+
+                // Update course description
+                document.getElementById('courseShortDesc').textContent = courseData.desc;
+
+                // Update rating
+                const ratingValue = parseFloat(courseData.rating);
+                const fullStars = Math.floor(ratingValue);
+                const starsHTML = '⭐'.repeat(fullStars);
+                document.querySelector('.stars').textContent = starsHTML;
+                document.getElementById('courseRating').textContent = `${ratingValue}/5 (${parseInt(courseData.reviews).toLocaleString()} reviews)`;
+
+                // Update students enrolled
+                document.getElementById('courseStudents').textContent = `${parseInt(courseData.students).toLocaleString()} learners enrolled`;
+
+                // Update pricing
+                document.getElementById('priceMonthly').textContent = `₹${parseInt(courseData.price).toLocaleString('en-IN')}`;
+                document.getElementById('priceOriginal').textContent = `₹${parseInt(courseData.originalPrice).toLocaleString('en-IN')}`;
+
+                // Calculate discount percentage
+                const discount = Math.round((1 - parseFloat(courseData.price) / parseFloat(courseData.originalPrice)) * 100);
+                document.querySelector('.discount-badge').textContent = `${discount}% OFF`;
+
+                // Update pricing badge if available
+                if (courseData.badge) {
+                    document.querySelector('.pricing-badge').textContent = courseData.badge;
+                }
+            }
+        }
+
+        // Load course data on page load
+        loadCourseData();
+
+        // What's Included data for all 9 courses
+        const whatsIncludedData = {
+            '1': [ // Web Development Bootcamp
+                { icon: 'video', title: '52 Hours of Video', desc: 'On-demand video content' },
+                { icon: 'book', title: '12 Modules', desc: 'Comprehensive curriculum' },
+                { icon: 'code', title: '50+ Coding Exercises', desc: 'Hands-on practice' },
+                { icon: 'certificate', title: 'Certificate of Completion', desc: 'Shareable on LinkedIn' }
+            ],
+            '2': [ // UI/UX Design
+                { icon: 'video', title: '38 Hours of Video', desc: 'Design tutorials & walkthroughs' },
+                { icon: 'book', title: '11 Modules', desc: 'Complete design curriculum' },
+                { icon: 'tool', title: 'Figma & Adobe XD Files', desc: 'Practice design files' },
+                { icon: 'certificate', title: 'Design Portfolio', desc: 'Build your portfolio' }
+            ],
+            '3': [ // Digital Marketing
+                { icon: 'video', title: '42 Hours of Video', desc: 'Marketing strategies & tactics' },
+                { icon: 'book', title: '10 Modules', desc: 'Full marketing curriculum' },
+                { icon: 'chart', title: 'Analytics Templates', desc: 'Track your campaigns' },
+                { icon: 'certificate', title: 'Marketing Certificate', desc: 'Industry recognized' }
+            ],
+            '4': [ // Python Data Science
+                { icon: 'video', title: '65 Hours of Video', desc: 'Python & ML tutorials' },
+                { icon: 'book', title: '13 Modules', desc: 'Data science curriculum' },
+                { icon: 'code', title: '100+ Code Examples', desc: 'Real-world projects' },
+                { icon: 'certificate', title: 'Data Science Certificate', desc: 'Boost your career' }
+            ],
+            '5': [ // React & Next.js
+                { icon: 'video', title: '48 Hours of Video', desc: 'React & Next.js tutorials' },
+                { icon: 'book', title: '11 Modules', desc: 'Modern web development' },
+                { icon: 'code', title: '30+ Projects', desc: 'Build real applications' },
+                { icon: 'certificate', title: 'Developer Certificate', desc: 'Prove your skills' }
+            ],
+            '6': [ // iOS Development
+                { icon: 'video', title: '45 Hours of Video', desc: 'iOS app development' },
+                { icon: 'book', title: '12 Modules', desc: 'Swift & SwiftUI curriculum' },
+                { icon: 'mobile', title: '15+ App Projects', desc: 'Build real iOS apps' },
+                { icon: 'certificate', title: 'iOS Developer Certificate', desc: 'Stand out to employers' }
+            ],
+            '7': [ // Project Management PMP
+                { icon: 'video', title: '55 Hours of Video', desc: 'PMP exam preparation' },
+                { icon: 'book', title: '11 Modules', desc: 'Complete PMP curriculum' },
+                { icon: 'exam', title: 'Practice Exams', desc: '500+ practice questions' },
+                { icon: 'certificate', title: 'PMP Prep Certificate', desc: 'Ready for certification' }
+            ],
+            '8': [ // Social Media Marketing
+                { icon: 'video', title: '32 Hours of Video', desc: 'Social media strategies' },
+                { icon: 'book', title: '9 Modules', desc: 'Platform-specific training' },
+                { icon: 'template', title: 'Content Templates', desc: 'Ready-to-use templates' },
+                { icon: 'certificate', title: 'Social Media Certificate', desc: 'Validate your expertise' }
+            ],
+            '9': [ // SQL & Database
+                { icon: 'video', title: '50 Hours of Video', desc: 'SQL & database tutorials' },
+                { icon: 'book', title: '10 Modules', desc: 'Database design curriculum' },
+                { icon: 'database', title: 'Real Database Projects', desc: 'Hands-on experience' },
+                { icon: 'certificate', title: 'Database Certificate', desc: 'Industry recognized' }
+            ]
+        };
+
+        // SVG icons for What's Included
+        const includedIcons = {
+            video: '<polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>',
+            book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>',
+            code: '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>',
+            certificate: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>',
+            tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>',
+            chart: '<line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>',
+            mobile: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>',
+            exam: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>',
+            template: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line>',
+            database: '<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>'
+        };
+
+        // Load What's Included based on course ID
+        function loadWhatsIncluded() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const courseId = urlParams.get('id');
+
+            if (courseId && whatsIncludedData[courseId]) {
+                const items = whatsIncludedData[courseId];
+                const includedGrid = document.querySelector('.included-grid');
+
+                // Clear existing items
+                includedGrid.innerHTML = '';
+
+                // Generate items
+                items.forEach(item => {
+                    const itemHTML = `
+                        <div class="included-item">
+                            <div class="included-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    ${includedIcons[item.icon]}
+                                </svg>
+                            </div>
+                            <div class="included-content">
+                                <h3>${item.title}</h3>
+                                <p>${item.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                    includedGrid.insertAdjacentHTML('beforeend', itemHTML);
+                });
+            }
+        }
+
+        // Load What's Included on page load
+        loadWhatsIncluded();
+
+        // Curriculum data for all 9 courses
+        const curriculumData = {
+            '1': { // Web Development Bootcamp
+                modules: [
+                    { title: 'Introduction to Web Development', lessons: 8, duration: '3h 45m', preview: true },
+                    { title: 'HTML Fundamentals', lessons: 12, duration: '4h 20m' },
+                    { title: 'CSS Styling & Layouts', lessons: 15, duration: '5h 10m' },
+                ],
+                moreModules: '+ 9 more modules covering JavaScript, React, Node.js, Databases & Deployment'
+            },
+            '2': { // UI/UX Design
+                modules: [
+                    { title: 'Design Thinking & User Research', lessons: 10, duration: '4h 15m', preview: true },
+                    { title: 'Figma Fundamentals', lessons: 14, duration: '5h 30m' },
+                    { title: 'UI Design Principles', lessons: 12, duration: '4h 45m' },
+                ],
+                moreModules: '+ 8 more modules covering Prototyping, User Testing, Design Systems & Portfolio'
+            },
+            '3': { // Digital Marketing
+                modules: [
+                    { title: 'Digital Marketing Fundamentals', lessons: 9, duration: '3h 20m', preview: true },
+                    { title: 'SEO & Content Marketing', lessons: 13, duration: '5h 10m' },
+                    { title: 'Social Media Strategy', lessons: 11, duration: '4h 30m' },
+                ],
+                moreModules: '+ 7 more modules covering Email Marketing, PPC, Analytics & Conversion Optimization'
+            },
+            '4': { // Python Data Science
+                modules: [
+                    { title: 'Python Programming Basics', lessons: 15, duration: '6h 20m', preview: true },
+                    { title: 'Data Analysis with Pandas', lessons: 18, duration: '7h 45m' },
+                    { title: 'Data Visualization', lessons: 12, duration: '5h 15m' },
+                ],
+                moreModules: '+ 10 more modules covering Machine Learning, Deep Learning, TensorFlow & Projects'
+            },
+            '5': { // React & Next.js
+                modules: [
+                    { title: 'React Fundamentals', lessons: 14, duration: '5h 30m', preview: true },
+                    { title: 'React Hooks & State Management', lessons: 16, duration: '6h 20m' },
+                    { title: 'Next.js Essentials', lessons: 13, duration: '5h 45m' },
+                ],
+                moreModules: '+ 8 more modules covering TypeScript, Server Components, API Routes & Deployment'
+            },
+            '6': { // iOS Development
+                modules: [
+                    { title: 'Swift Programming Basics', lessons: 12, duration: '4h 50m', preview: true },
+                    { title: 'SwiftUI Fundamentals', lessons: 15, duration: '6h 10m' },
+                    { title: 'iOS App Architecture', lessons: 11, duration: '4h 35m' },
+                ],
+                moreModules: '+ 9 more modules covering Core Data, Networking, Testing & App Store Publishing'
+            },
+            '7': { // Project Management PMP
+                modules: [
+                    { title: 'Project Management Framework', lessons: 10, duration: '4h 20m', preview: true },
+                    { title: 'Project Planning & Scheduling', lessons: 14, duration: '5h 45m' },
+                    { title: 'Risk & Quality Management', lessons: 12, duration: '5h 10m' },
+                ],
+                moreModules: '+ 8 more modules covering Stakeholder Management, Agile, Practice Exams & Certification'
+            },
+            '8': { // Social Media Marketing
+                modules: [
+                    { title: 'Social Media Strategy Fundamentals', lessons: 8, duration: '3h 15m', preview: true },
+                    { title: 'Instagram & TikTok Marketing', lessons: 12, duration: '4h 40m' },
+                    { title: 'Facebook & LinkedIn Ads', lessons: 10, duration: '4h 10m' },
+                ],
+                moreModules: '+ 6 more modules covering YouTube, Content Creation, Analytics & Influencer Marketing'
+            },
+            '9': { // SQL & Database
+                modules: [
+                    { title: 'SQL Basics & Queries', lessons: 13, duration: '5h 20m', preview: true },
+                    { title: 'Database Design & Normalization', lessons: 15, duration: '6h 10m' },
+                    { title: 'Advanced SQL & Optimization', lessons: 14, duration: '5h 50m' },
+                ],
+                moreModules: '+ 7 more modules covering PostgreSQL, MySQL, Transactions, Indexes & Real Projects'
+            }
+        };
+
+        // Load curriculum based on course ID
+        function loadCurriculum() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const courseId = urlParams.get('id');
+
+            if (courseId && curriculumData[courseId]) {
+                const curriculum = curriculumData[courseId];
+                const curriculumList = document.querySelector('.curriculum-list');
+
+                // Clear existing curriculum
+                curriculumList.innerHTML = '';
+
+                // Generate modules
+                curriculum.modules.forEach((module, index) => {
+                    const moduleHTML = `
+                        <div class="curriculum-module">
+                            <div class="module-header">
+                                <div class="module-title-section">
+                                    <button class="module-toggle">
+                                        <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="6 9 12 15 18 9"></polyline>
+                                        </svg>
+                                    </button>
+                                    <div class="module-info">
+                                        <h3 class="module-title">Module ${index + 1}: ${module.title}</h3>
+                                        <p class="module-meta">${module.lessons} lessons • ${module.duration}</p>
+                                    </div>
+                                </div>
+                                <div class="module-status">
+                                    ${module.preview ? '<span class="preview-badge">2 Free Previews</span>' :
+                            '<svg class="lock-icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>'}
+                                </div>
+                            </div>
+                            ${module.preview ? `
+                            <div class="module-content">
+                                <div class="lesson-item preview-available">
+                                    <div class="lesson-info">
+                                        <svg class="lesson-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                        </svg>
+                                        <span class="lesson-title">Welcome to the Course</span>
+                                    </div>
+                                    <div class="lesson-meta">
+                                        <span class="preview-label">FREE PREVIEW</span>
+                                        <span class="lesson-duration">12:34</span>
+                                    </div>
+                                </div>
+                                <div class="lesson-item preview-available">
+                                    <div class="lesson-info">
+                                        <svg class="lesson-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                        </svg>
+                                        <span class="lesson-title">Course Overview & Objectives</span>
+                                    </div>
+                                    <div class="lesson-meta">
+                                        <span class="preview-label">FREE PREVIEW</span>
+                                        <span class="lesson-duration">18:22</span>
+                                    </div>
+                                </div>
+                                <div class="lesson-item locked">
+                                    <div class="lesson-info">
+                                        <svg class="lesson-icon lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                        </svg>
+                                        <span class="lesson-title">Getting Started</span>
+                                    </div>
+                                    <div class="lesson-meta">
+                                        <span class="lesson-duration">25:10</span>
+                                    </div>
+                                </div>
+                            </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    curriculumList.insertAdjacentHTML('beforeend', moduleHTML);
+                });
+
+                // Add "more modules" indicator
+                curriculumList.insertAdjacentHTML('beforeend', `
+                    <div class="more-modules">
+                        <p>${curriculum.moreModules}</p>
+                    </div>
+                `);
+
+                // Re-initialize module toggles
+                initModuleToggles();
+
+                // Expand first module by default
+                const firstModule = document.querySelector('.curriculum-module');
+                if (firstModule) {
+                    firstModule.classList.add('expanded');
+                    const firstContent = firstModule.querySelector('.module-content');
+                    if (firstContent) firstContent.style.display = 'block';
+                }
+            }
+        }
+
+        // Initialize module toggles
+        function initModuleToggles() {
+            document.querySelectorAll('.module-toggle').forEach(button => {
+                button.addEventListener('click', function () {
+                    const module = this.closest('.curriculum-module');
+                    const content = module.querySelector('.module-content');
+                    const icon = this.querySelector('.toggle-icon');
+
+                    if (content) {
+                        module.classList.toggle('expanded');
+                        if (module.classList.contains('expanded')) {
+                            content.style.display = 'block';
+                            icon.style.transform = 'rotate(180deg)';
+                        } else {
+                            content.style.display = 'none';
+                            icon.style.transform = 'rotate(0deg)';
+                        }
+                    }
+                });
+            });
+        }
+
+        // Load curriculum on page load
+        loadCurriculum();
+
+        // Expand first module by default
+        document.querySelector('.curriculum-module')?.classList.add('expanded');
+        const firstContent = document.querySelector('.module-content');
+        if (firstContent) firstContent.style.display = 'block';
+
+        // Cart functionality
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('favlearn_cart')) || [];
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                cartCount.textContent = cart.length;
+            }
+        }
+
+        // Cart button navigation (update existing handler)
+        document.getElementById('cartBtn')?.addEventListener('click', () => {
+            window.location.href = 'cart.html';
+        });
+
+        // Initialize cart count
+        updateCartCount();
+    </script>
+</body>
+
+</html>

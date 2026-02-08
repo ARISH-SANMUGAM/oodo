@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - FavLearn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo-container" onclick="window.location.href='index.html'">
+                    <div class="logo-text">
+                        <img src="assets/FavLearn New Logo.png" alt="FavLearn Logo" class="logo-img">
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="courses.html" class="nav-link">Courses</a>
+                    <a href="my-courses.html" class="nav-link">My Courses</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon-btn" id="cartBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="nav-icon-btn" id="profileBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="btn-sign-in" id="signOutBtn">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Page -->
+    <main class="cart-page">
+        <div class="page-container">
+            <!-- Page Header -->
+            <div class="cart-header">
+                <h1 class="cart-title">Shopping Cart</h1>
+                <p class="cart-subtitle" id="cartItemCount">0 courses in cart</p>
+            </div>
+
+            <!-- Cart Content -->
+            <div class="cart-content">
+                <!-- Cart Items Section -->
+                <div class="cart-items-section">
+                    <div id="cartItemsList" class="cart-items-list">
+                        <!-- Cart items will be dynamically inserted here -->
+                    </div>
+
+                    <!-- Empty Cart Message -->
+                    <div id="emptyCartMessage" class="empty-cart">
+                        <div class="empty-cart-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </div>
+                        <h2>Your cart is empty</h2>
+                        <p>Browse our courses and add them to your cart to get started!</p>
+                        <a href="courses.html" class="btn-browse-courses">Browse Courses</a>
+                    </div>
+                </div>
+
+                <!-- Cart Summary Section -->
+                <div class="cart-summary-section" id="cartSummary">
+                    <div class="cart-summary">
+                        <h2 class="summary-title">Order Summary</h2>
+
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="subtotalAmount">₹0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Discount</span>
+                                <span class="discount-amount" id="discountAmount">-₹0</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="totalAmount">₹0</span>
+                            </div>
+                        </div>
+
+                        <button class="btn-checkout" id="checkoutBtn">
+                            Proceed to Checkout
+                        </button>
+
+                        <div class="summary-features">
+                            <div class="feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>30-day money-back guarantee</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>2 modules free trial</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Cancel anytime</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('favlearn_cart')) || [];
+
+        // Update cart display
+        function updateCartDisplay() {
+            const cartItemsList = document.getElementById('cartItemsList');
+            const emptyCartMessage = document.getElementById('emptyCartMessage');
+            const cartSummary = document.getElementById('cartSummary');
+            const cartItemCount = document.getElementById('cartItemCount');
+            const cartCount = document.getElementById('cartCount');
+
+            // Update cart count badge
+            cartCount.textContent = cart.length;
+
+            if (cart.length === 0) {
+                cartItemsList.style.display = 'none';
+                emptyCartMessage.style.display = 'flex';
+                cartSummary.style.display = 'none';
+                cartItemCount.textContent = '0 courses in cart';
+            } else {
+                cartItemsList.style.display = 'block';
+                emptyCartMessage.style.display = 'none';
+                cartSummary.style.display = 'block';
+                cartItemCount.textContent = `${cart.length} ${cart.length === 1 ? 'course' : 'courses'} in cart`;
+
+                // Render cart items
+                cartItemsList.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item" data-index="${index}">
+                        <div class="cart-item-image">
+                            <div class="course-badge-small">${item.badge || 'Course'}</div>
+                        </div>
+                        <div class="cart-item-details">
+                            <h3 class="cart-item-title">${item.title}</h3>
+                            <p class="cart-item-category">${item.category}</p>
+                            <div class="cart-item-meta">
+                                <span class="cart-item-rating">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                    </svg>
+                                    ${item.rating}
+                                </span>
+                                <span class="cart-item-students">${parseInt(item.students).toLocaleString()} learners</span>
+                            </div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <div class="cart-item-price">
+                                <span class="price-current">₹${parseFloat(item.price).toLocaleString('en-IN')}</span>
+                                <span class="price-original">₹${parseFloat(item.originalPrice).toLocaleString('en-IN')}</span>
+                            </div>
+                            <button class="btn-remove" onclick="removeFromCart(${index})">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Update summary
+                updateSummary();
+            }
+        }
+
+        // Update summary calculations
+        function updateSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + parseFloat(item.price), 0);
+            const originalTotal = cart.reduce((sum, item) => sum + parseFloat(item.originalPrice), 0);
+            const discount = originalTotal - subtotal;
+
+            document.getElementById('subtotalAmount').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+            document.getElementById('discountAmount').textContent = `-₹${discount.toLocaleString('en-IN')}`;
+            document.getElementById('totalAmount').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+        }
+
+        // Remove item from cart
+        function removeFromCart(index) {
+            const item = cart[index];
+            cart.splice(index, 1);
+            localStorage.setItem('favlearn_cart', JSON.stringify(cart));
+            updateCartDisplay();
+            showNotification(`"${item.title}" removed from cart`, 'success');
+        }
+
+        // Checkout button
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!', 'error');
+            } else {
+                // Save cart data for checkout page
+                localStorage.setItem('checkout_cart', JSON.stringify(cart));
+                // Redirect to checkout page
+                window.location.href = 'checkout.html';
+            }
+        });
+
+        // Navigation
+        document.getElementById('cartBtn').addEventListener('click', () => {
+            window.location.href = 'cart.html';
+        });
+
+        document.getElementById('profileBtn').addEventListener('click', () => {
+            window.location.href = 'profile.html';
+        });
+
+        document.getElementById('signOutBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to sign out?')) {
+                showNotification('Signed out successfully!', 'success');
+            }
+        });
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const existingNotif = document.querySelector('.notification');
+            if (existingNotif) existingNotif.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed; top: 20px; right: 20px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'};
+                color: white; padding: 1rem 1.5rem; border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                z-index: 10000; font-weight: 500;
+                animation: slideIn 0.3s ease; max-width: 300px;
+            `;
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(400px); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            document.body.appendChild(notification);
+
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Initialize cart display
+        updateCartDisplay();
+    </script>
+</body>
+
+</html>
